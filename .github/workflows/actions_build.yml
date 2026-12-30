@@ -8,8 +8,8 @@ on:
       - '**'
 
 env:
-  COMMS_TAG: v5.5.3
-  COMMSDSL_TAG: v8.1.1
+  COMMS_TAG: v6.0
+  COMMSDSL_TAG: v8.3
   CC_ASN1_COMMSDSL_TAG: v0.4.1
 
 jobs:
@@ -20,7 +20,7 @@ jobs:
       matrix:
         type: [Debug, Release, MinSizeRel]
         cc_ver: [9, 10, 11, 12, 13]
-        cpp: [11, 14, 17, 20]
+        cpp: [17, 20]
 
     steps:
     - uses: actions/checkout@v4
@@ -64,7 +64,7 @@ jobs:
       env:
         CC: gcc-${{matrix.cc_ver}}
         CXX: g++-${{matrix.cc_ver}}
-        BUILD_DOCS: "${{ matrix.type == 'Debug' && matrix.cpp == 11 && matrix.cc_ver == 14 && matrix.qt_ver == 5 && 'ON' || 'OFF' }}"
+        BUILD_DOCS: "${{ matrix.type == 'Debug' && matrix.cpp == 17 && matrix.cc_ver == 14 && matrix.qt_ver == 5 && 'ON' || 'OFF' }}"
         BUILD_LATEX: "${{ matrix.type == 'Debug' && matrix.cpp == 17 && matrix.cc_ver == 14 && matrix.qt_ver == 5 && 'ON' || 'OFF' }}"
 
     - name: Build Target
@@ -80,8 +80,8 @@ jobs:
       fail-fast: false
       matrix:
         type: [Debug, Release, MinSizeRel]
-        cc_ver: [14, 15]
-        cpp: [11, 14, 17, 20, 23]
+        cc_ver: [14, 15, 16]
+        cpp: [17, 20, 23]
 
     steps:
     - uses: actions/checkout@v4
@@ -125,7 +125,7 @@ jobs:
       env:
         CC: gcc-${{matrix.cc_ver}}
         CXX: g++-${{matrix.cc_ver}}
-        BUILD_DOCS: "${{ matrix.type == 'Debug' && matrix.cpp == 11 && matrix.cc_ver == 14 && matrix.qt_ver == 5 && 'ON' || 'OFF' }}"
+        BUILD_DOCS: "${{ matrix.type == 'Debug' && matrix.cpp == 17 && matrix.cc_ver == 14 && matrix.qt_ver == 5 && 'ON' || 'OFF' }}"
         BUILD_LATEX: "${{ matrix.type == 'Debug' && matrix.cpp == 17 && matrix.cc_ver == 14 && matrix.qt_ver == 5 && 'ON' || 'OFF' }}"
 
     - name: Build Target
@@ -142,7 +142,7 @@ jobs:
       matrix:
         type: [Debug, Release, MinSizeRel]
         cc_ver: [14, 15, 16]
-        cpp: [11, 14, 17, 20]
+        cpp: [17, 20]
         exclude:
           - cc_ver: 14
             cpp: 20
@@ -201,8 +201,8 @@ jobs:
       fail-fast: false
       matrix:
         type: [Debug, Release, MinSizeRel]
-        cc_ver: [17, 18, 19, 20, 21, 22]
-        cpp: [11, 14, 17, 20, 23]
+        cc_ver: [17, 18, 19, 20, 22]
+        cpp: [17, 20, 23]
         exclude:
           - cc_ver: 17
             cpp: 23
@@ -260,7 +260,7 @@ jobs:
       matrix:
         type: [Debug, Release]
         arch: [Win32, x64]
-        cpp: [11, 14, 17, 20]
+        cpp: [17, 20]
 
     steps:
     - uses: actions/checkout@v4
@@ -306,7 +306,7 @@ jobs:
       matrix:
         type: [Debug, Release]
         arch: [Win32, x64]
-        cpp: [11, 14, 17, 20, 23]
+        cpp: [17, 20, 23]
 
     steps:
     - uses: actions/checkout@v4
